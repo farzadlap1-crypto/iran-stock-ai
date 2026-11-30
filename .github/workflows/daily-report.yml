@@ -1,0 +1,28 @@
+name: Daily Iran stock report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 9 * * 0-3,6"
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          unzip -o iran_stock_ai_github_free.zip -d project
+          pip install -r project/iran-stock-ai-build/requirements.txt
+
+      - name: Run report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONPATH: project/iran-stock-ai-build
+        run: python -m app.daily
