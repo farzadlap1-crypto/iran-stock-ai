@@ -15,14 +15,15 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Extract project
+        run: unzip -o iran_stock_ai_github_free.zip -d project
+
       - name: Install dependencies
-        run: |
-          unzip -o iran_stock_ai_github_free.zip -d project
-          pip install -r project/iran-stock-ai-build/requirements.txt
+        run: pip install -r project/iran_stock_ai/requirements.txt
 
       - name: Run report
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PYTHONPATH: project/iran-stock-ai-build
+          PYTHONPATH: project/iran_stock_ai
         run: python -m app.daily
